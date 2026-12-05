@@ -1,0 +1,15 @@
+# Argo CD itself, installed from <harbor>/argoproj/argo-cd with Harbor images only.
+# Replace HARBOR_HOST with your Harbor host as seen from the cluster.
+#   helm install argocd oci://HARBOR_HOST/argoproj/argo-cd --version 10.20.4 \
+#     -n argocd --create-namespace -f 2-argocd/argocd-values.yaml
+global:
+  image:
+    repository: HARBOR_HOST/argoproj/argocd
+  imagePullSecrets:
+    - name: harbor-pull       # remove if nodes have Harbor auth
+dex:
+  image:
+    repository: HARBOR_HOST/dexidp/dex
+redis:
+  image:
+    repository: HARBOR_HOST/docker/library/redis

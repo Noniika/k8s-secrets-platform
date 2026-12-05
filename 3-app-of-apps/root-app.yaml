@@ -1,0 +1,22 @@
+# The ROOT application (app of apps). The only object you apply by hand:
+#   kubectl apply -f 3-app-of-apps/root-app.yaml      (replace HARBOR_HOST first)
+# It deploys the "app-of-apps" chart from Harbor, which contains one ApplicationSet per
+# secret type (app-of-apps/applicationsets/*.yaml).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: secrets-root
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: HARBOR_HOST/platform    # our own chart, Harbor project "platform" (no oci:// prefix)
+    chart: app-of-apps
+    targetRevision: 1.0.0            # = app-of-apps/Chart.yaml version
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

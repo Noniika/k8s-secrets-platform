@@ -1,0 +1,5 @@
+apiVersion: v2
+name: app-of-apps
+description: One ApplicationSet per secret type. Plain YAML in applicationsets/, wrapped as a chart so Argo CD can pull it from Harbor.
+type: application
+version: 1.0.0    # bump on every change, and update targetRevision in ../root-app.yaml

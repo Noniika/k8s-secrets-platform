@@ -1,0 +1,9 @@
+# Upstream chart archives: re-created by 1-charts/pull.sh, they live in Harbor
+1-charts/downloaded/
+*.tgz
+*.tar
+
+# Never commit real credentials
+.harbor-admin
+.robot-*.json
+*.secret.yaml

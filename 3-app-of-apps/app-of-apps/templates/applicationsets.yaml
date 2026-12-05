@@ -1,0 +1,9 @@
+{{- /*
+  Outputs every file in applicationsets/ exactly as written (no Helm templating),
+  so the ApplicationSets stay plain YAML and can use Argo CD's {{.name}} syntax.
+*/ -}}
+{{- range $path, $_ := .Files.Glob "applicationsets/*.yaml" }}
+---
+# Source: {{ $path }}
+{{ $.Files.Get $path }}
+{{- end }}

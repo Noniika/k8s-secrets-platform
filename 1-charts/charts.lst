@@ -1,0 +1,7 @@
+# Upstream charts to mirror into Harbor. Charts keep their upstream path in Harbor:
+#   oci:// source  -> same path without the registry host
+#   https:// repo  -> <org>/<chart>  (org = the GitHub org hosting the repo)
+# name               source (oci:// chart ref or https:// helm repo)               version   harbor path (oci://HARBOR/<path>/<name>)
+external-secrets     oci://ghcr.io/external-secrets/charts/external-secrets        2.15.0    external-secrets/charts
+sealed-secrets       https://bitnami.github.io/sealed-secrets                      2.22.0    bitnami
+argo-cd              https://argoproj.github.io/argo-helm                          10.20.4   argoproj
